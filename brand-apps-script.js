@@ -8,11 +8,11 @@ const BRAND = {
     "ink": "#1A1D24"
   },
   "glosslab": {
-    "brand": "#848A68",
-    "primary": "#5F6648",
-    "soft": "#ECEEE4",
-    "accent": "#A7AD8C",
-    "ink": "#3A3C31"
+    "brand": "#566746",
+    "primary": "#566746",
+    "soft": "#EBEDE9",
+    "accent": "#ABB3A3",
+    "ink": "#2F3826"
   },
   "sunday": {
     "brand": "#A56358",
