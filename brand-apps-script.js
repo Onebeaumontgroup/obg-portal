@@ -26,6 +26,7 @@ const BRAND = {
     "primary": "#6E533E",
     "soft": "#F2ECE6",
     "accent": "#C2A383",
-    "ink": "#3E2C22"
+    "ink": "#3E2C22",
+    "cream": "#F6EBD7"
   }
 };
