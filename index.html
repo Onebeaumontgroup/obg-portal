@@ -139,7 +139,6 @@ function staffHome(msg){
     '<div class="field"><label for="pin">6-digit PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••••"></div>' +
     '<button class="btn" id="go" style="background:#fff;color:var(--p)">View my records</button>' +
     '<div class="sub">Forgot your PIN? Ask HR to reset it. Only you and HR can see your records.</div></section></div>' +
-    '<div style="text-align:center"><a href="#office" class="sub" style="color:var(--muted)">Main office →</a></div>' +
     '</main></div>';
   $('go').onclick = signIn;
   $('pin').onkeydown = function(e){ if (e.key === 'Enter') signIn(); };
