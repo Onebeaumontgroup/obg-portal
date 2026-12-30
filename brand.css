@@ -1,0 +1,40 @@
+/* One Beaumont Group brand colors: the shared file every system loads.
+   Source of truth: the "One Beaumont Group" design system. Change colors there first, then here. */
+:root{
+  --obg-navy: #0F335E;
+  --obg-cream: #F9F0E6;
+  --obg-surface: #FBF6EE;
+  --obg-card: #FFFFFF;
+  --obg-tint: #E9EEF5;
+  --obg-line: #ECE4D6;
+  --obg-ink: #1A1D24;
+  --obg-muted: #5F6370;
+  --obg-gold: #BCA86D;
+  --glosslab-brand: #848A68;
+  --glosslab-primary: #5F6648;
+  --glosslab-accent: #A7AD8C;
+  --glosslab-soft: #ECEEE4;
+  --glosslab-ink: #3A3C31;
+  --sunday-brand: #A56358;
+  --sunday-primary: #8E4F45;
+  --sunday-accent: #D2A89C;
+  --sunday-soft: #F6ECEA;
+  --sunday-ink: #3B2F2C;
+  --kaia-brand: #6E533E;
+  --kaia-primary: #6E533E;
+  --kaia-accent: #C2A383;
+  --kaia-soft: #F2ECE6;
+  --kaia-ink: #3E2C22;
+  --success: #1E5B2E;
+  --success-soft: #E3F1E6;
+  --warning: #7A4B00;
+  --warning-soft: #FBEFD9;
+  --danger: #8C1D18;
+  --danger-soft: #F9E3E1;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-card: 0 6px 18px rgba(15,51,94,0.06);
+}
