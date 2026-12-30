@@ -131,7 +131,7 @@ function staffHome(msg){
     '<div class="row"><section style="flex:999 1 520px;display:flex;flex-direction:column;gap:16px"><div class="label">Forms</div><div class="grid">' +
     form(FORMS.biodata, 'Staff Bio-Data', 'For new staff, or to update your details. Have your IDs and 2x2 photo ready.', person) +
     form(FORMS.leave, 'Leave &amp; Absence Request', 'Paid or unpaid leave, absence or half day. No leave from October to December.', cal) +
-    '</div><div class="card sub" style="font-size:15px">Renewed health card, resignation or other documents? Give them to HR at your branch.</div></section>' +
+    '</div><div class="card sub" style="font-size:15px">Renewed health card, resignation or other documents? Send them to HR at the main office.</div></section>' +
     '<section class="card signin" style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px" aria-labelledby="si"><h2 id="si" style="font-size:24px">Check my records</h2>' +
     '<div class="sub" style="font-size:15px">Leave balance, payslips, memos and notices.</div>' +
     (msg ? '<div class="msg">' + esc(msg) + '</div>' : '') +
@@ -591,7 +591,7 @@ function detailsForm(){
   $('app').innerHTML = header({ title: d.brandName, sub: d.corp + ' · Staff Portal', logoId: 'blogo', alt: d.brandName, right: '<button class="btn ghost" id="back">← My records</button>' }) +
     '<div class="wrap"><main><div><h1 style="font-size:clamp(28px,4vw,36px)">Update my details</h1><div class="sub" style="font-size:15px;margin-top:6px">Change only what is new. A box you leave as it is stays the same.</div></div>' +
     '<section class="card" style="max-width:640px;display:flex;flex-direction:column;gap:16px"><div id="dMsg"></div><div id="dBody"><div class="skel"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:50%"></div></div></section>' +
-    '<div class="sub" style="max-width:640px">Changing your <b>name, birthday, branch or position</b>? Please tell HR at your branch.</div></main></div>';
+    '<div class="sub" style="max-width:640px">Changing your <b>name, birthday, branch or position</b>? Please tell HR at the main office.</div></main></div>';
   var lg = $('blogo'); if (lg && d.logo) { lg.src = d.logo; lg.parentNode.classList.remove('hidden'); }
   $('back').onclick = function(){ drawRecords(); window.scrollTo(0, 0); };
   run('staffDetails', S.token).then(function(cur){
