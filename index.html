@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Beaumont Group</title>
+<meta name="theme-color" content="#0F335E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OBG Portal">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--p:#0F335E;--soft:#E6ECF4;--ink:#1C1C1A;--muted:#5E5C57;--line:#E4E2DC;--bg:#F6F5F2;--red:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0}
+a{color:var(--p)}
+button,input,select{font:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);border-top:6px solid var(--p)}
+.top.dark{background:var(--p);color:#fff;border-top:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:32px;width:auto;display:block}
+.brand small{display:block;color:var(--muted);font-size:13px}
+.top.dark .brand small,.top.dark .who{color:#C9D5E4}
+.badge{height:36px;padding:4px 8px;background:#fff;border-radius:10px;display:flex;align-items:center}
+main{padding:32px 0 64px;display:flex;flex-direction:column;gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.row>*{flex:1 1 360px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h2{font-size:21px;margin-bottom:8px}
+.label{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.big{font-family:"Space Grotesk",sans-serif;font-size:34px;font-weight:600}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-top:8px}.meter>div{height:8px;border-radius:4px;background:var(--p)}
+.list>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #EEECE7}
+.list>div:last-child{border-bottom:0}
+.sub{font-size:13px;color:var(--muted)}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--p);color:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #D6D3CC}
+.btn.red{background:var(--red)}
+.btn.out{background:#fff;color:var(--red);border:1px solid var(--red)}
+.btn[disabled]{opacity:.5;cursor:default}
+.link{background:none;border:0;color:var(--p);font-weight:600;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:500}
+.field input,.field select,.field textarea{min-height:48px;border-radius:10px;border:1px solid #CFCBC3;padding:0 14px;background:#fff;font-size:16px}
+.signin{background:var(--p);color:#fff;border:0}
+.signin .field input{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+.signin .sub{color:#C9D5E4}
+.nte{border-left:6px solid var(--red);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.ok{background:#E3EFE6;color:#1F4D2E}.wait{background:#F4ECDC;color:#6B4A12}.no{background:#F6E3E1;color:#8A1F17}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-top:1px solid #EEECE7;font-size:14px}th{color:var(--muted);font-size:12px;border-top:0}
+.scroll{overflow-x:auto}
+.msg{padding:12px 14px;border-radius:10px;background:#F6E3E1;color:#8A1F17;font-size:14px}
+.msg.good{background:#E3EFE6;color:#1F4D2E}
+.skel{background:linear-gradient(90deg,#eee,#f6f6f6,#eee);border-radius:8px;height:16px;margin:8px 0}
+.modal{position:fixed;inset:0;background:rgba(20,20,20,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:10}
+.modal .card{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
+.viewer{width:100%;height:70vh;border:0;border-radius:10px;background:#eee}
+.counter{display:flex;flex-direction:column;gap:4px}
+.hidden{display:none!important}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+@media (max-width:600px){.big{font-size:28px}main{padding-top:20px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script>
+var VIEW = "staff";
+var EMAIL = "";
+var IS_HR = false;
+var FORMS = {}; try { FORMS = JSON.parse(localStorage.getItem("obgForms") || "{}"); } catch (e) {}
+var API = "https://script.google.com/macros/s/AKfycbynzxEwEy5BXErTV3M3hwuLWtw3rvohKKz8vGaVuKLDsBoRSX-mNNwiU0MHWGdg7ytSFQ/exec";
+var HR_URL = "https://script.google.com/macros/s/AKfycbynzxEwEy5BXErTV3M3hwuLWtw3rvohKKz8vGaVuKLDsBoRSX-mNNwiU0MHWGdg7ytSFQ/exec";
+var BASE = HR_URL;
+var STAFF_URL = "";
+var OBG = "obg-mark.png";
+var S = { token: null, data: null, hr: null };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function run(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
+    .then(function(r){ if (!r.ok) throw new Error('The portal could not be reached. Please check your internet and try again.'); return r.json(); })
+    .then(function(j){ if (!j.ok) throw new Error(j.error); return j.result; });
+}
+function errText(e){ var m = (e && e.message) || String(e); return m.indexOf('SESSION_ENDED') >= 0 ? 'You were signed out. Please sign in again.' : m.replace(/^Exception: /, ''); }
+function theme(p, soft){ document.documentElement.style.setProperty('--p', p); document.documentElement.style.setProperty('--soft', soft); }
+function header(opts){
+  return '<header class="top' + (opts.dark ? ' dark' : '') + '"><div class="wrap bar"><div class="brand">' +
+    (opts.logoId ? '<span class="badge hidden"><img id="' + opts.logoId + '" src="" alt="' + esc(opts.alt || 'Logo') + '"></span>' : '<span class="badge"><img src="' + OBG + '" alt="One Beaumont Group"></span>') +
+    '<div><div style="font-weight:600">' + esc(opts.title) + '</div><small>' + esc(opts.sub) + '</small></div></div>' + (opts.right || '') + '</div></header>';
+}
+function openModal(html){ $('modal').innerHTML = '<div class="modal" role="dialog" aria-modal="true"><div class="card">' + html + '</div></div>'; var f = $('modal').querySelector('input,select,button'); if (f) f.focus(); }
+function closeModal(){ $('modal').innerHTML = ''; }
+function readFile(input){
+  return new Promise(function(ok, no){
+    var f = input.files && input.files[0];
+    if (!f) return no(new Error('Please attach the PDF.'));
+    if (f.size > 10 * 1024 * 1024) return no(new Error('The file is over 10 MB. Please use a smaller scan.'));
+    var r = new FileReader();
+    r.onload = function(){ ok({ name: f.name, mime: f.type || 'application/pdf', b64: String(r.result).split(',')[1] }); };
+    r.onerror = function(){ no(new Error('Could not read the file.')); };
+    r.readAsDataURL(f);
+  });
+}
+
+/* ---------------- staff home ---------------- */
+function staffHome(msg){
+  theme('#0F335E', '#E6ECF4');
+  var form = function(url, title, text, icon){
+    return url ? '<a class="card" href="' + esc(url) + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px">' + icon +
+      '<h2>' + title + '</h2><div class="sub" style="font-size:15px">' + text + '</div><span style="margin-top:auto;font-weight:600;color:var(--p)">Open form →</span></a>'
+      : '<div class="card"><h2>' + title + '</h2><div class="sub">Link not set up yet. Please ask HR.</div></div>';
+  };
+  var person = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
+  var cal = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  $('app').innerHTML = header({ title: 'One Beaumont Group', sub: 'Staff Portal · Glosslab · Sunday Beauty Bar · Kaia Headspa & Wellness' }) +
+    '<div class="wrap"><main>' +
+    '<div><h1 style="font-size:clamp(30px,5vw,42px);line-height:1.1">Hi! What do you need today?</h1><p class="sub" style="font-size:16px;margin:8px 0 0">Fill out a form, or sign in to see your leave balance, payslips and memos.</p></div>' +
+    '<div class="row"><section style="flex:999 1 520px;display:flex;flex-direction:column;gap:16px"><div class="label">Forms</div><div class="grid">' +
+    form(FORMS.biodata, 'Staff Bio-Data', 'For new staff, or to update your details. Have your IDs and 2x2 photo ready.', person) +
+    form(FORMS.leave, 'Leave &amp; Absence Request', 'Paid or unpaid leave, absence or half day. No leave from October to December.', cal) +
+    '</div><div class="card sub" style="font-size:15px">Renewed health card, resignation or other documents? Give them to HR at your branch.</div></section>' +
+    '<section class="card signin" style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px" aria-labelledby="si"><h2 id="si" style="font-size:24px">Check my records</h2>' +
+    '<div class="sub" style="font-size:15px">Leave balance, payslips, memos and notices.</div>' +
+    (msg ? '<div class="msg">' + esc(msg) + '</div>' : '') +
+    '<div class="field"><label for="eid">Employee ID</label><input id="eid" inputmode="numeric" autocomplete="username" placeholder="e.g. 015"></div>' +
+    '<div class="field"><label for="pin">6-digit PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="••••••"></div>' +
+    '<button class="btn" id="go" style="background:#fff;color:var(--p)">View my records</button>' +
+    '<div class="sub">Forgot your PIN? Ask HR to reset it. Only you and HR can see your records.</div></section></div>' +
+    '<div style="text-align:center"><a href="#office" class="sub" style="color:var(--muted)">Main office →</a></div>' +
+    '</main></div>';
+  $('go').onclick = signIn;
+  $('pin').onkeydown = function(e){ if (e.key === 'Enter') signIn(); };
+}
+function signIn(){
+  var b = $('go'); b.disabled = true; b.textContent = 'Signing in…';
+  run('staffLogin', $('eid').value, $('pin').value).then(function(r){
+    if (!r.ok) return staffHome(r.msg);
+    S.token = r.token; try { sessionStorage.setItem('obgTok', r.token); } catch (e) {}
+    showRecords(r.data);
+  }).catch(function(e){ staffHome(errText(e)); });
+}
+function signOut(){ var t = S.token; S.token = null; S.data = null; S.photo = undefined; try { sessionStorage.removeItem('obgTok'); } catch (e) {} if (t) run('staffSignOut', t); staffHome(); }
+
+/* ---------------- my records ---------------- */
+function records(){
+  $('app').innerHTML = '<div class="wrap"><main><div class="card"><div class="skel" style="width:40%"></div><div class="skel"></div><div class="skel" style="width:70%"></div></div></main></div>';
+  run('staffData', S.token).then(showRecords).catch(function(e){ signOutWith(errText(e)); });
+}
+function showRecords(d){
+  S.data = d; theme(d.primary, d.soft); drawRecords();
+  run('staffPayslips', S.token).then(drawPayslips).catch(function(){ drawPayslips([]); });
+  if (S.photo === undefined) run('staffPhoto', S.token).then(function(u){ S.photo = u || ''; drawPhoto(); }).catch(function(){ S.photo = ''; });
+  else drawPhoto();
+}
+function drawPhoto(){
+  var el = $('myPhoto'); if (!el || !S.photo) return;
+  el.innerHTML = '<img src="' + S.photo + '" alt="My photo" style="width:76px;height:76px;object-fit:cover;border-radius:14px;display:block;border:1px solid #E4E1DA">';
+  el.style.display = 'block';
+}
+function signOutWith(m){ S.token = null; S.photo = undefined; try { sessionStorage.removeItem('obgTok'); } catch (e) {} staffHome(m); }
+function drawRecords(){
+  var d = S.data, L = d.leave;
+  var ntes = d.ntes.map(function(n){
+    return '<section class="card nte"><div style="flex:1 1 380px"><h2 style="font-size:19px">Notice to Explain · ' + esc(n.issued) + '</h2><div class="sub" style="font-size:15px">' +
+      (n.status === 'Explanation received' ? 'HR has received your written explanation.' :
+       'Please read this notice. Write your explanation <b>by hand</b> and submit it to your branch' + (n.due ? ' by <b style="color:var(--ink)">' + esc(n.due) + '</b>' : ' within 5 days after you open it') + '.') +
+      ' Only you and HR can see this.</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-file="' + esc(n.fileId) + '" data-nte="' + esc(n.id) + '">Read notice</button>' +
+      (n.opened ? '<span class="pill ok">Received ' + esc(n.opened) + '</span>' : '<button class="btn red" data-recv="' + esc(n.id) + '">I have received this</button>') + '</div></section>';
+  }).join('');
+  var leaveCard = function(lbl, left, total){ return '<div class="card"><div class="label">' + lbl + ' ' + L.year + '</div><div class="big">' + left + ' <span class="sub" style="font-size:17px;font-weight:500">of ' + total + ' days left</span></div><div class="meter" aria-hidden="true"><div style="width:' + Math.round(100 * left / total) + '%"></div></div></div>'; };
+  var memos = d.memos.map(function(m){
+    return '<div><div><div style="font-weight:500">' + esc(m.title) + '</div><div class="sub">' + esc(m.date) + (m.needsAck ? (m.ackOn ? ' · Acknowledged' : ' · Not yet acknowledged') : '') + '</div></div>' +
+      (m.needsAck && !m.ackOn ? '<button class="btn" style="min-height:40px;font-size:14px" data-file="' + esc(m.fileId) + '" data-ack="' + esc(m.id) + '">Read &amp; acknowledge</button>' : '<button class="link" data-file="' + esc(m.fileId) + '">Read</button>') + '</div>';
+  }).join('') + (d.handbook ? '<div><div><div style="font-weight:500">Employee Handbook</div><div class="sub">Latest version</div></div><button class="link" data-file="' + esc(d.handbook.fileId) + '">Read</button></div>' : '');
+  var reqs = L.requests.map(function(r){
+    var cls = r.status === 'Approved' ? 'ok' : r.status === 'Denied' ? 'no' : 'wait';
+    return '<tr><td>' + esc(r.filed) + '</td><td>' + esc(r.type) + '</td><td>' + esc(r.dates) + '</td><td>' + esc(r.days) + '</td><td><span class="pill ' + cls + '">' + esc(r.status === 'Pending' ? 'Waiting for HR' : r.status) + '</span></td></tr>';
+  }).join('');
+  $('app').innerHTML = header({ title: d.brandName, sub: d.corp + ' · Staff Portal', logoId: 'blogo', alt: d.brandName, right: '<button class="btn ghost" id="out">Sign out</button>' }) +
+    '<div class="wrap"><main>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><div id="myPhoto" style="display:none"></div><div><div class="sub" style="font-size:14px">ID ' + esc(d.id) + ' · ' + esc(d.position) + ' · ' + esc(d.branch) + '</div><h1 style="font-size:clamp(28px,4vw,38px)">Hi, ' + esc(d.first) + '</h1></div></div>' +
+    (FORMS.leave ? '<a class="btn" href="' + esc(FORMS.leave) + '" target="_blank" rel="noopener">File a leave request</a>' : '') + '</div>' +
+    ntes +
+    '<div class="grid">' + (L.ready ? leaveCard('Paid leave', L.paidLeft, L.paidTotal) + leaveCard('Unpaid leave', L.unpaidLeft, L.unpaidTotal) : '<div class="card sub">Leave balance is not connected yet.</div>') +
+    (d.healthCard ? '<div class="card"><div class="label">Health card</div><div class="disp" style="font-size:24px">' + (d.healthCard === 'Not on file' ? 'Not on file' : 'Valid until ' + esc(d.healthCard)) + '</div><div class="sub">We\'ll email you 30 days before it expires.</div></div>' : '') + '</div>' +
+    '<div class="row"><section class="card" aria-labelledby="ps"><h2 id="ps">Payslips</h2><div class="list" id="payslips"><div><div style="width:100%"><div class="skel"></div><div class="skel" style="width:60%"></div></div></div></div></section>' +
+    '<section class="card" aria-labelledby="mm"><h2 id="mm">Memos &amp; policies</h2><div class="list">' + (memos || '<div class="sub">No memos yet.</div>') + '</div></section></div>' +
+    '<section class="card" aria-labelledby="rq"><h2 id="rq">My requests</h2>' + (reqs ? '<div class="scroll"><table><thead><tr><th>Filed</th><th>Type</th><th>Dates</th><th>Days</th><th>Status</th></tr></thead><tbody>' + reqs + '</tbody></table></div>' : '<div class="sub">No requests yet.</div>') + '</section>' +
+    '</main></div>';
+  var lg = $('blogo'); if (lg && d.logo) { lg.src = d.logo; lg.parentNode.classList.remove('hidden'); }
+  $('out').onclick = signOut; drawPhoto();
+  $('app').onclick = recordsClick;
+}
+function drawPayslips(list){
+  var el = $('payslips'); if (!el) return;
+  el.innerHTML = list.length ? list.map(function(p){ return '<div><div><div style="font-weight:500">' + esc(p.name) + '</div><div class="sub">' + esc(p.date) + '</div></div><button class="link" data-file="' + esc(p.fileId) + '">View PDF</button></div>'; }).join('') : '<div class="sub">No payslips yet.</div>';
+}
+function recordsClick(e){
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.recv) return receiveNte(b.dataset.recv, b);
+  if (b.dataset.file) { viewFile(b.dataset.file, b.dataset.ack, b.dataset.nte); }
+}
+function viewFile(fileId, ackId, nteId){
+  openModal('<h2>Opening…</h2><div class="skel"></div>');
+  run('staffFile', S.token, fileId).then(function(f){
+    var bytes = atob(f.b64), arr = new Uint8Array(bytes.length);
+    for (var i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+    var url = URL.createObjectURL(new Blob([arr], { type: f.mime }));
+    openModal('<h2>' + esc(f.name.replace(/\.pdf$/i, '')) + '</h2>' +
+      '<div class="viewer" id="viewer" style="overflow:auto;background:#eee;padding:8px">' +
+      (/^image\//.test(f.mime) ? '<img src="data:' + esc(f.mime) + ';base64,' + f.b64 + '" alt="' + esc(f.name) + '" style="width:100%;height:auto;display:block">' : '<div class="sub" style="padding:12px">Loading the document…</div>') + '</div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="' + url + '" download="' + esc(f.name) + '">Download</a>' +
+      (ackId ? '<button class="btn" id="ackb">I have read and understood this</button>' : '') +
+      '<button class="btn ghost" id="closeb">Close</button></div>');
+    $('closeb').onclick = function(){ closeModal(); if (nteId) drawRecords(); };
+    if (ackId) $('ackb').onclick = function(){ this.disabled = true; run('staffAck', S.token, ackId).then(function(){ closeModal(); records(); }).catch(function(e){ alert(errText(e)); }); };
+    if (/pdf/.test(f.mime)) showPdf(arr);
+    if (nteId) receiveNte(nteId, null, true);
+  }).catch(function(e){ openModal('<div class="msg">' + esc(errText(e)) + '</div><button class="btn ghost" id="closeb">Close</button>'); $('closeb').onclick = closeModal; });
+}
+/* PDFs are drawn page by page with PDF.js, since the portal's frame can't show PDFs directly */
+var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function loadPdfJs(){
+  return new Promise(function(ok, no){
+    if (window.pdfjsLib) return ok(window.pdfjsLib);
+    var s = document.createElement('script'); s.src = PDFJS + 'pdf.min.js';
+    s.onload = function(){ window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; ok(window.pdfjsLib); };
+    s.onerror = function(){ no(new Error('Could not load the viewer.')); };
+    document.head.appendChild(s);
+  });
+}
+function showPdf(arr){
+  var box = $('viewer'); if (!box) return;
+  loadPdfJs().then(function(lib){ return lib.getDocument({ data: arr }).promise; }).then(function(pdf){
+    box.innerHTML = '';
+    var n = Math.min(pdf.numPages, 20), chain = Promise.resolve();
+    for (var i = 1; i <= n; i++) (function(p){
+      chain = chain.then(function(){ return pdf.getPage(p); }).then(function(page){
+        var w = box.clientWidth - 16, v1 = page.getViewport({ scale: 1 }), ratio = window.devicePixelRatio || 1;
+        var vp = page.getViewport({ scale: (w / v1.width) * ratio });
+        var c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+        c.style.width = '100%'; c.style.display = 'block'; c.style.marginBottom = '8px'; c.style.background = '#fff';
+        c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Page ' + p);
+        box.appendChild(c);
+        return page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      });
+    })(i);
+    return chain.then(function(){ if (pdf.numPages > n) box.insertAdjacentHTML('beforeend', '<div class="sub" style="padding:8px">Showing the first ' + n + ' pages. Download to see all.</div>'); });
+  }).catch(function(){ box.innerHTML = '<div class="sub" style="padding:12px">This document can\'t be shown here. Tap Download to open it.</div>'; });
+}
+
+function receiveNte(id, btn, quiet){
+  var n = S.data.ntes.filter(function(x){ return x.id === id; })[0];
+  if (n && n.opened) return;
+  if (btn) btn.disabled = true;
+  run('staffOpenNte', S.token, id).then(function(r){ if (n) { n.opened = r.opened; n.due = r.due; } if (!quiet) drawRecords(); });
+}
+
+/* ---------------- HR portal ---------------- */
+function hrPage(){
+  theme('#0F335E', '#E6ECF4');
+  $('app').innerHTML = header({ dark: true, title: 'One Beaumont Group', sub: 'HR Portal · HR only', right: '<div class="who">' + esc(EMAIL) + ' · <a href="' + esc(STAFF_URL || (BASE + '?view=staff')) + '" target="_blank" rel="noopener" style="color:#fff">See staff portal</a></div>' }) +
+    '<div class="wrap"><main><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h1 style="font-size:clamp(28px,4vw,38px)">HR forms and records</h1>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="bMemo">Post a memo</button><button class="btn out" id="bNte">Issue an NTE</button><button class="btn ghost" id="bPin">Staff PIN</button></div></div>' +
+    '<div id="hrBody"><div class="card"><div class="skel"></div><div class="skel" style="width:60%"></div></div></div></main></div>';
+  $('bMemo').onclick = memoForm; $('bNte').onclick = nteForm; $('bPin').onclick = pinForm;
+  loadHr();
+}
+function loadHr(){
+  run('hrSummary').then(function(h){ S.hr = h; drawHr(); }).catch(function(e){ $('hrBody').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; });
+}
+function drawHr(){
+  var h = S.hr, c = h.counts, L = h.links;
+  var counter = function(n, t, key){ return '<button type="button" class="card counter" data-list="' + key + '" style="text-align:left;cursor:pointer;font:inherit;color:inherit"><div class="big">' + (n == null ? '–' : n) + '</div><div class="sub" style="font-size:15px">' + t + '</div>' + (n ? '<div style="font-size:13px;font-weight:600;color:var(--p);margin-top:4px">See list →</div>' : '') + '</button>'; };
+  var fcard = function(tag, staff, title, text, url){
+    return '<div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="pill ' + (staff ? 'ok' : 'no') + '" style="align-self:flex-start">' + tag + '</span><h3 style="font-size:19px">' + title + '</h3><div class="sub">' + text + '</div>' +
+      '<div style="margin-top:auto;display:flex;gap:16px;flex-wrap:wrap">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="font-weight:600;padding:10px 0">Open</a>' + (staff ? '<button class="link" data-copy="' + esc(url) + '">Copy link for staff</button>' : '') : '<span class="sub">Form not found</span>') + '</div></div>';
+  };
+  var memo = h.memos.map(function(m){
+    return '<div style="padding:10px 0;border-bottom:1px solid #EEECE7"><div style="font-weight:600">' + esc(m.title) + '</div><div class="sub">' + esc(m.date) + ' · ' + esc(m.forLabel) + '</div>' +
+      m.groups.map(function(g){ return '<div style="display:flex;align-items:center;gap:12px;margin-top:8px;font-size:14px"><span style="flex:0 0 160px">' + esc(g.branch) + '</span><div class="meter" style="flex:1;margin:0"><div style="width:' + (g.total ? Math.round(100 * g.done / g.total) : 0) + '%"></div></div><span class="sub">' + g.done + ' of ' + g.total + '</span></div>' +
+        (g.missing.length ? '<details style="margin:4px 0 0 0"><summary class="sub" style="cursor:pointer">Not yet: ' + g.missing.length + '</summary><div class="sub">' + g.missing.map(esc).join('<br>') + '</div></details>' : ''); }).join('') + '</div>';
+  }).join('');
+  var ntes = h.ntes.map(function(n){
+    return '<div style="padding:12px 0;border-bottom:1px solid #EEECE7"><div style="font-weight:500">' + esc(n.name) + ' · ' + esc(n.branch) + '</div><div class="sub"' + (n.opened ? '' : ' style="color:var(--red)"') + '>Issued ' + esc(n.issued) + ' · ' +
+      (n.opened ? 'Opened ' + esc(n.opened) + ' · Due ' + esc(n.due) : 'Not yet opened') + (n.explanation ? ' · Explanation received' : '') + '</div>' +
+      '<div style="display:flex;gap:16px;flex-wrap:wrap">' + (n.explanation ? '' : '<button class="link" data-expl="' + esc(n.id) + '">Attach handwritten explanation</button>') + '<button class="link" data-close="' + esc(n.id) + '">Close</button></div></div>';
+  }).join('');
+  var rec = function(t, s, u){ return '<div><span style="font-weight:500">' + t + '</span>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener" class="sub" style="color:var(--p);font-weight:600">' + s + '</a>' : '<span class="sub">Not found</span>') + '</div>'; };
+  $('hrBody').innerHTML =
+    '<section style="display:flex;flex-direction:column;gap:12px"><div class="label">Needs attention</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">' +
+    counter(c.leave, 'Leave requests waiting', 'leave') + counter(c.healthCards, 'Health cards expiring in 45 days', 'healthCards') + counter(c.exitIncomplete, 'Exit requirements incomplete', 'exitIncomplete') +
+    counter(c.finalPay, 'Final pay due this month', 'finalPay') + counter(c.ntes, 'Open NTEs', 'ntes') + '</div></section>' +
+    '<section style="display:flex;flex-direction:column;gap:12px;margin-top:24px"><div class="label">Forms</div><div class="grid">' +
+    fcard('Staff', true, 'Staff Bio-Data', 'Makes the Bio-Data PDF, 201 folder and Masterlist row.', L.forms.biodata) +
+    fcard('Staff', true, 'Leave &amp; Absence Request', 'Up to 3 dates. HR approves from the email.', L.forms.leave) +
+    '<div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="pill no" style="align-self:flex-start">HR only</span><h3 style="font-size:19px">Health Card Update</h3><div class="sub">Enter the ID, new expiry date and card photo.</div>' +
+      '<div style="margin-top:auto"><button class="link" data-hc="" style="font-weight:600;padding:10px 0">Update a health card</button></div></div>' +
+    '<div class="card" style="display:flex;flex-direction:column;gap:8px"><span class="pill no" style="align-self:flex-start">HR only</span><h3 style="font-size:19px">Employee Separation</h3><div class="sub">Exit documents and final pay date. Makes the Separation Record.</div>' +
+      '<div style="margin-top:auto;display:flex;gap:16px;flex-wrap:wrap"><button class="link" data-sep="" style="font-weight:600">Record a separation</button><button class="link" data-list="exitIncomplete" style="font-weight:600">Exit requirements</button></div></div>' + '</div></section>' +
+    '<div class="row" style="margin-top:24px"><section class="card" style="flex:999 1 480px"><h2>Memo acknowledgments</h2>' + (memo || '<div class="sub">No memos that need acknowledgment yet.</div>') + '</section>' +
+    '<section class="card"><h2>Open NTEs</h2>' + (ntes || '<div class="sub">No open NTEs.</div>') + '</section></div>' +
+    '<div class="row" style="margin-top:24px"><section class="card" style="flex:999 1 480px"><h2>Records</h2><div class="list">' +
+    rec('Masterlist', 'All staff, status, pay, health cards', L.records.masterlist) + rec('Leave requests', 'Approvals and balances', L.records.leave) +
+    rec('201 folders', 'Open folder', L.records.employees) + '</div></section>' +
+    '<section class="card"><h2>Templates &amp; policies</h2><div class="list">' + rec('Templates', 'Open folder', L.records.templates) + rec('Policies &amp; handbooks', 'Open folder', L.records.policies) +
+    rec('Memos &amp; acknowledgments', 'Open folder', L.records.memos) + '</div></section></div>';
+  $('hrBody').onclick = function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.list) return showList(b.dataset.list);
+    if (b.dataset.hc !== undefined) return hcForm(b.dataset.hc);
+    if (b.dataset.sep !== undefined) return sepPage(b.dataset.sep);
+    if (b.dataset.copy) { navigator.clipboard.writeText(b.dataset.copy).then(function(){ b.textContent = 'Copied!'; }, function(){ prompt('Copy this link:', b.dataset.copy); }); }
+    if (b.dataset.expl) explForm(b.dataset.expl);
+    if (b.dataset.close && confirm('Close this NTE? It will no longer show on her page.')) run('hrCloseNte', b.dataset.close).then(loadHr).catch(function(e){ alert(errText(e)); });
+  };
+}
+function showList(key){
+  var h = S.hr, rows, cols, title;
+  if (key === 'exitIncomplete') return exitPage();
+  if (key === 'ntes') { var el = document.querySelector('[data-close]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (key === 'healthCards') {
+    title = 'Health cards expired or expiring in 45 days';
+    cols = ['Branch', 'ID', 'Name', 'Expiry', 'Status', ''];
+    rows = h.lists.healthCards.map(function(r){
+      var st = r.days < 0 ? '<span class="pill no">Expired ' + (-r.days) + ' day' + (r.days === -1 ? '' : 's') + ' ago</span>' :
+               r.days === 0 ? '<span class="pill no">Expires today</span>' :
+               '<span class="pill wait">In ' + r.days + ' day' + (r.days === 1 ? '' : 's') + '</span>';
+      return [esc(r.branch), esc(r.id), esc(r.name), esc(r.expiry), st, '<button class="link" data-hc="' + esc(r.id) + '">Update</button>'];
+    });
+  } else if (key === 'leave') {
+    title = 'Leave requests waiting for approval';
+    cols = ['Branch', 'ID', 'Name', 'Type', 'Dates'];
+    rows = h.lists.leave.map(function(r){ return [esc(r.branch), esc(r.id), esc(r.name), esc(r.type), esc(r.dates)]; });
+  } else if (key === 'exitIncomplete') {
+    title = 'Exit requirements incomplete';
+    cols = ['Branch', 'ID', 'Name', 'Status', 'Date separated'];
+    rows = h.lists.exitIncomplete.map(function(r){ return [esc(r.branch), esc(r.id), esc(r.name), esc(r.status), esc(r.separated)]; });
+  } else {
+    title = 'Final pay due this month';
+    cols = ['Branch', 'ID', 'Name', 'Release date'];
+    rows = h.lists.finalPay.map(function(r){ return [esc(r.branch), esc(r.id), esc(r.name), esc(r.release)]; });
+  }
+  var sorted = rows.slice().sort(function(a, b){ return key === 'healthCards' ? 0 : a[0].localeCompare(b[0]); });
+  openModal('<h2>' + title + '</h2>' +
+    (sorted.length ? '<div class="scroll" style="max-height:60vh"><table><thead><tr>' + cols.map(function(c){ return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      sorted.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' : '<div class="sub">Nothing here right now.</div>') +
+    (key === 'healthCards' ? '<div class="sub">Once a staff member hands in her renewed card, tap Update and enter the new expiry date. She drops off this list.</div>' : '') +
+    (key === 'leave' && h.links.records.leave ? '<a class="btn ghost" href="' + esc(h.links.records.leave) + '" target="_blank" rel="noopener" style="align-self:flex-start">Open leave requests</a>' : '') +
+    '<button class="btn ghost" id="lX" style="align-self:flex-start">Close</button>');
+  $('lX').onclick = closeModal;
+  $('modal').onclick = function(e){ var u = e.target.closest('[data-hc]'); if (u) hcForm(u.dataset.hc); };
+  var card = document.querySelector('#modal .card'); if (card) card.style.maxWidth = '760px';
+}
+/* ---------------- separations (replaces the Employee Separation form) ---------------- */
+var SEP_ONLY = { resignation: ['Resigned'], continuation: ['Terminated', 'End of Contract'] };
+function hrShell(title, sub, body){
+  theme('#0F335E', '#E6ECF4');
+  $('app').innerHTML = header({ dark: true, title: 'One Beaumont Group', sub: 'HR Portal · HR only', right: '<button class="btn ghost" id="bBack">← Back to HR home</button>' }) +
+    '<div class="wrap"><main><div><h1 style="font-size:clamp(28px,4vw,36px)">' + title + '</h1>' + (sub ? '<div class="sub" style="font-size:15px;margin-top:6px">' + sub + '</div>' : '') + '</div>' + body + '</main></div>';
+  $('bBack').onclick = function(){ closeModal(); hrPage(); };
+  window.scrollTo(0, 0);
+}
+function sepPage(id){
+  hrShell(id ? 'Update separation' : 'Record a separation', 'Saved straight to the Masterlist and her 201 folder. You can come back later to add documents.',
+    '<div class="row"><section class="card" style="flex:999 1 560px;display:flex;flex-direction:column;gap:18px">' +
+      '<h2>1. Who is leaving</h2><div id="sMsg"></div>' +
+      '<div class="field"><label for="sI">Employee ID</label><input id="sI" inputmode="numeric" placeholder="e.g. 015" style="max-width:220px" value="' + esc(id || '') + '"></div><div id="sWho"></div>' +
+      '<div id="sRest" class="hidden" style="display:flex;flex-direction:column;gap:18px">' +
+        '<fieldset style="border:0;margin:0;padding:0"><legend style="font-size:14px;font-weight:500;padding-bottom:8px">Separation type</legend><div style="display:flex;flex-wrap:wrap;gap:10px">' +
+          ['Resigned', 'Terminated', 'End of Contract'].map(function(t){ return '<label style="min-height:48px;padding:0 16px;border:1px solid #CFCBC3;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer"><input type="radio" name="sT" value="' + t + '" style="width:18px;height:18px"> ' + (t === 'Terminated' ? 'Terminated (incl. AWOL)' : t) + '</label>'; }).join('') +
+        '</div></fieldset>' +
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">' +
+          '<div class="field"><label for="sL">Last working day</label><input id="sL" type="date"></div>' +
+          '<div class="field"><label for="sF">Final pay release date</label><input id="sF" type="date"><div class="sub" id="sFh">Leave blank if not yet scheduled</div></div>' +
+          '<div class="field"><label for="sC">COE issued on</label><input id="sC" type="date"><div class="sub">Leave blank if not yet issued</div></div></div>' +
+        '<div class="field"><label for="sR">Reason / remarks</label><textarea id="sR" rows="3" style="padding:12px 14px"></textarea></div>' +
+        '<h2 style="margin-top:6px">2. Exit documents</h2><div class="sub" style="margin-top:-10px">Only the documents for this separation type are shown. Attach what you have now; the rest can be added later.</div>' +
+        '<div id="sDocs" class="list"></div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="sGo">Save separation</button><button class="btn ghost" id="sX">Cancel</button></div>' +
+      '</div></section>' +
+      '<aside style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px"><section class="card"><h2 style="font-size:19px">When you tap Save</h2><ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6">' +
+        '<li>Masterlist: Status, Date Separated, Final Pay Release and Exit Requirements are filled in.</li><li>Documents are saved in her 201 folder → <b>06 Separation</b>.</li>' +
+        '<li>The <b>Separation Record</b> PDF is made in the same folder.</li><li>Her 201 folder moves to <b>Corp → Former Employees → year</b>.</li><li>She can no longer sign in to the Staff Portal.</li></ol></section>' +
+        '<section class="card" style="background:#F4ECDC;border:0;font-size:14px;line-height:1.5;color:#4D3000"><b>Check before saving.</b> To undo a mistake, change her Status back to Active in the Masterlist and move her 201 folder back.</section></aside></div>');
+  $('sX').onclick = function(){ hrPage(); };
+  $('sI').onchange = function(){ sepLoad(this.value); };
+  document.querySelectorAll('input[name=sT]').forEach(function(r){ r.onchange = sepDocs; });
+  $('sL').onchange = sepHint;
+  $('sGo').onclick = sepSave;
+  if (id) sepLoad(id);
+}
+function sepLoad(v){
+  $('sWho').innerHTML = '<div class="sub">Looking up…</div>'; $('sRest').classList.add('hidden'); $('sMsg').innerHTML = '';
+  run('hrSepLookup', v).then(function(p){
+    S.sep = p;
+    if (!p) { $('sWho').innerHTML = '<div class="msg">No one has this ID.</div>'; return; }
+    $('sWho').innerHTML = '<div style="background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5"><b>' + esc(p.name) + '</b> · ' + esc(p.position) + ' · ' + esc(p.branch) +
+      '<br><span class="sub">' + esc(p.corp) + ' · Started ' + esc(p.start || '–') + ' · <b>' + esc(p.status) + '</b>' + (p.exit ? ' · Exit requirements ' + esc(p.exit) : '') + '</span>' +
+      (p.hasFolder ? '' : '<br><span style="color:var(--red)">No 201 folder link on the Masterlist yet. Make her Bio-Data PDF first.</span>') + '</div>';
+    document.querySelectorAll('input[name=sT]').forEach(function(r){ r.checked = r.value === p.type; });
+    $('sL').value = p.lastDay || ''; $('sF').value = p.finalPay || ''; $('sC').value = p.coe || ''; $('sR').value = p.reason || '';
+    $('sGo').textContent = p.status === 'Active' ? 'Save separation' : 'Save changes';
+    $('sRest').classList.remove('hidden'); sepDocs(); sepHint();
+  }).catch(function(e){ $('sWho').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; });
+}
+function sepType(){ var r = document.querySelector('input[name=sT]:checked'); return r ? r.value : ''; }
+function sepHint(){
+  var d = $('sL').value; if (!d) { $('sFh').textContent = 'Leave blank if not yet scheduled'; return; }
+  var x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + 30);
+  $('sFh').textContent = 'Blank: shows "Due by ' + (x.getMonth() + 1 + '').padStart(2, '0') + '/' + (x.getDate() + '').padStart(2, '0') + '/' + x.getFullYear() + '"';
+}
+function sepDocs(){
+  var t = sepType(), p = S.sep; if (!p) return;
+  document.querySelectorAll('input[name=sT]').forEach(function(r){ r.parentNode.style.borderColor = r.checked ? 'var(--p)' : '#CFCBC3'; r.parentNode.style.background = r.checked ? 'var(--soft)' : '#fff'; });
+  if (!t) { $('sDocs').innerHTML = '<div class="sub">Choose the separation type first.</div>'; return; }
+  $('sDocs').innerHTML = p.docs.filter(function(d){ return !(SEP_ONLY[d.key] && SEP_ONLY[d.key].indexOf(t) < 0); }).map(function(d){
+    var on = d.files.length;
+    return '<div style="flex-wrap:wrap"><div style="flex:1 1 240px"><div style="font-weight:500">' + esc(d.label) + (d.optional ? ' <span class="sub">(optional, e.g. COE copy, NTE)</span>' : '') + '</div>' +
+      '<div class="sub">' + (on ? '<span class="pill ok">On file</span> ' + d.files.map(function(f, k){ return '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">Open' + (on > 1 ? ' ' + (k + 1) : '') + '</a>'; }).join(' · ') : 'Not yet on file') + '</div></div>' +
+      '<label class="btn ghost" style="position:relative;min-height:44px;font-size:14px;cursor:pointer">' + (on ? 'Add another' : 'Attach file') + '<input type="file" data-doc="' + d.key + '" accept="application/pdf,image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>' +
+      '<div class="sub" data-fn="' + d.key + '" style="flex-basis:100%"></div></div>';
+  }).join('');
+  $('sDocs').querySelectorAll('input[type=file]').forEach(function(inp){ inp.onchange = function(){ var f = this.files[0]; $('sDocs').querySelector('[data-fn="' + this.dataset.doc + '"]').textContent = f ? 'Ready to save: ' + f.name : ''; }; });
+}
+function sepSave(){
+  var b = $('sGo'), p = S.sep, t = sepType();
+  if (!p) return;
+  if (!t) { $('sMsg').innerHTML = '<div class="msg">Please choose the separation type.</div>'; return; }
+  if (!$('sL').value) { $('sMsg').innerHTML = '<div class="msg">Please enter the last working day.</div>'; return; }
+  if (p.status === 'Active' && !confirm('Mark ' + p.name + ' as ' + t + '?\n\nHer 201 folder moves to Former Employees and she can no longer sign in to the Staff Portal.')) return;
+  var inputs = Array.prototype.slice.call($('sDocs').querySelectorAll('input[type=file]')).filter(function(i){ return i.files && i.files[0]; });
+  busy(b, true, 'Saving…'); $('sMsg').innerHTML = '';
+  Promise.all(inputs.map(function(i){ return readFile(i).then(function(f){ f.key = i.dataset.doc; return f; }); })).then(function(files){
+    return run('hrSeparate', { id: p.id, type: t, lastDay: $('sL').value, finalPay: $('sF').value, coe: $('sC').value, reason: $('sR').value, files: files });
+  }).then(function(r){
+    $('sMsg').innerHTML = '<div class="msg good"><b>Saved: ' + esc(r.name) + ', ' + esc(r.type) + '.</b> ' + (r.added ? r.added + ' document' + (r.added > 1 ? 's' : '') + ' saved. ' : '') +
+      'Exit requirements: <b>' + esc(r.exit) + '</b>' + (r.missing ? ' (' + r.missing + ' still missing)' : '') + '.' + (r.moved ? ' 201 folder moved to ' + esc(r.moved) + '.' : '') +
+      '<br>' + (r.record ? '<a href="' + esc(r.record) + '" target="_blank" rel="noopener">Open Separation Record</a> · ' : '') + '<a href="' + esc(r.folder) + '" target="_blank" rel="noopener">Open 201 folder</a></div>';
+    busy(b, false, 'Save changes'); window.scrollTo(0, 0);
+    sepLoad(p.id);
+  }).catch(function(e){ $('sMsg').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; busy(b, false, p.status === 'Active' ? 'Save separation' : 'Save changes'); window.scrollTo(0, 0); });
+}
+function exitPage(){
+  hrShell('Exit requirements', 'Staff who left but still have missing documents.', '<div style="display:flex;justify-content:flex-end"><button class="btn" id="eNew">Record a separation</button></div><div id="eList"><div class="card"><div class="skel"></div><div class="skel" style="width:60%"></div></div></div>');
+  $('eNew').onclick = function(){ sepPage(''); };
+  run('hrExitList').then(function(list){
+    $('eList').innerHTML = list.length ? list.map(function(x){
+      return '<section class="card" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:14px"><div style="flex:1 1 240px"><div style="font-weight:600;font-size:17px">' + esc(x.name) + ' · ' + esc(x.id) + '</div><div class="sub">' + esc(x.branch) + ' · ' + esc(x.type || '–') + ' · Last day ' + esc(x.lastDay || '–') + '</div></div>' +
+        '<div style="flex:2 1 340px;display:flex;flex-wrap:wrap;gap:8px">' + x.docs.map(function(d){ return '<span class="pill ' + (d.on ? 'ok' : (x.overdue ? 'no' : '')) + '" style="' + (d.on || x.overdue ? '' : 'background:#F2F1EE;color:#5E5C57') + '">' + (d.on ? '✓ ' : '') + esc(d.label) + '</span>'; }).join('') + '</div>' +
+        '<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="sub"' + (x.overdue ? ' style="color:var(--red);font-weight:600"' : '') + '>Final pay: ' + esc(x.finalPay || '–') + '</span><button class="btn ghost" data-sep="' + esc(x.id) + '">Add documents</button></div></section>';
+    }).join('') : '<div class="card sub">Everyone\'s exit requirements are complete.</div>';
+    $('eList').onclick = function(e){ var b = e.target.closest('[data-sep]'); if (b) sepPage(b.dataset.sep); };
+  }).catch(function(e){ $('eList').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; });
+}
+function busy(btn, on, text){ btn.disabled = on; if (text) btn.textContent = text; }
+function memoForm(){
+  var opts = ((S.hr && S.hr.audiences) || [{ value: 'Everyone', label: 'Everyone' }]).map(function(a){ return '<option value="' + esc(a.value) + '">' + esc(a.label) + '</option>'; }).join('');
+  var today = new Date().toISOString().slice(0, 10);
+  openModal('<h2>Post a memo</h2><div id="mMsg"></div>' +
+    '<div class="field"><label for="mT">Title</label><input id="mT" placeholder="e.g. Attendance and Punctuality Policy"></div>' +
+    '<div class="field"><label for="mD">Date</label><input id="mD" type="date" value="' + today + '"></div>' +
+    '<div class="field"><label for="mF">Who it\'s for</label><select id="mF">' + opts + '</select></div>' +
+    '<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="mA" checked style="width:20px;height:20px"> Staff must acknowledge</label>' +
+    '<div class="field"><label for="mP">Memo PDF</label><input id="mP" type="file" accept="application/pdf,image/*" style="padding-top:10px"></div>' +
+    '<div style="display:flex;gap:10px"><button class="btn" id="mGo">Post memo</button><button class="btn ghost" id="mX">Cancel</button></div>');
+  $('mX').onclick = closeModal;
+  $('mGo').onclick = function(){
+    var b = this; busy(b, true, 'Posting…');
+    readFile($('mP')).then(function(file){
+      var d = $('mD').value.split('-');
+      return run('hrPostMemo', { title: $('mT').value.trim(), date: d[1] + '/' + d[2] + '/' + d[0], forValue: $('mF').value, needsAck: $('mA').checked, file: file });
+    }).then(function(){ closeModal(); loadHr(); }).catch(function(e){ $('mMsg').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; busy(b, false, 'Post memo'); });
+  };
+}
+function lookupInto(inputId, outId){
+  $(inputId).onchange = function(){
+    var v = this.value; $(outId).textContent = 'Looking up…';
+    run('hrLookup', v).then(function(p){ $(outId).innerHTML = p ? '<b>' + esc(p.name) + '</b> · ' + esc(p.branch) + ' · ' + esc(p.status || 'Active') + (p.hasPin ? ' · has a PIN' : ' · no PIN yet') : '<span style="color:var(--red)">No one has this ID.</span>'; });
+  };
+}
+function nteForm(){
+  openModal('<h2>Issue an NTE</h2><div id="nMsg"></div>' +
+    '<div class="field"><label for="nI">Employee ID</label><input id="nI" inputmode="numeric" placeholder="e.g. 015"></div><div id="nWho" class="sub"></div>' +
+    '<div class="field"><label for="nP">Signed NTE (PDF)</label><input id="nP" type="file" accept="application/pdf" style="padding-top:10px"></div>' +
+    '<div class="field"><label for="nN">HR note (only HR sees this)</label><input id="nN" placeholder="optional"></div>' +
+    '<div class="sub">It is saved in her 201 folder → 04 Disciplinary. She gets an email to check the Staff Portal, and has 5 days from opening it to hand in a handwritten explanation at her branch.</div>' +
+    '<div style="display:flex;gap:10px"><button class="btn red" id="nGo">Issue NTE</button><button class="btn ghost" id="nX">Cancel</button></div>');
+  lookupInto('nI', 'nWho'); $('nX').onclick = closeModal;
+  $('nGo').onclick = function(){
+    var b = this; busy(b, true, 'Saving…');
+    readFile($('nP')).then(function(file){ return run('hrIssueNte', { id: $('nI').value, file: file, notes: $('nN').value }); })
+      .then(function(){ closeModal(); loadHr(); }).catch(function(e){ $('nMsg').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; busy(b, false, 'Issue NTE'); });
+  };
+}
+function hcForm(id){
+  openModal('<h2>Update a health card</h2><div id="hMsg"></div>' +
+    '<div class="field"><label for="hI">Employee ID</label><input id="hI" inputmode="numeric" placeholder="e.g. 015" value="' + esc(id || '') + '"></div><div id="hWho" class="sub"></div>' +
+    '<div class="field"><label for="hE">Expiry date on the card</label><input id="hE" type="date"></div>' +
+    '<div class="field"><label for="hP">Photo or scan of the card</label><input id="hP" type="file" accept="image/*,application/pdf" style="padding-top:10px"></div>' +
+    '<div class="sub">The date goes to the Masterlist. The photo is saved in her 201 folder → 03 Government &amp; Health.</div>' +
+    '<div style="display:flex;gap:10px"><button class="btn" id="hGo">Save</button><button class="btn ghost" id="hX">Cancel</button></div>');
+  lookupInto('hI', 'hWho'); if (id) $('hI').onchange();
+  $('modal').onclick = null; $('hX').onclick = closeModal;
+  $('hGo').onclick = function(){
+    var b = this;
+    if (!$('hE').value) { $('hMsg').innerHTML = '<div class="msg">Please enter the expiry date on the card.</div>'; return; }
+    var hasFile = $('hP').files && $('hP').files[0];
+    if (!hasFile && !confirm('No card photo attached. Save the date only?')) return;
+    busy(b, true, 'Saving…');
+    (hasFile ? readFile($('hP')) : Promise.resolve(null)).then(function(file){ return run('hrHealthCard', { id: $('hI').value, expiry: $('hE').value, file: file }); })
+      .then(function(r){
+        $('hMsg').innerHTML = '<div class="msg good">Saved: ' + esc(r.name) + ', valid until ' + esc(r.expiry) + (r.saved ? '. Photo saved in her 201 folder.' : '.') + '</div>';
+        $('hI').value = ''; $('hE').value = ''; $('hP').value = ''; $('hWho').textContent = '';
+        busy(b, false, 'Save'); loadHr();
+      }).catch(function(e){ $('hMsg').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; busy(b, false, 'Save'); });
+  };
+}
+function explForm(id){
+  openModal('<h2>Attach handwritten explanation</h2><div id="eMsg"></div><div class="field"><label for="eP">Scanned explanation (PDF)</label><input id="eP" type="file" accept="application/pdf,image/*" style="padding-top:10px"></div>' +
+    '<div style="display:flex;gap:10px"><button class="btn" id="eGo">Save to 201 file</button><button class="btn ghost" id="eX">Cancel</button></div>');
+  $('eX').onclick = closeModal;
+  $('eGo').onclick = function(){
+    var b = this; busy(b, true, 'Saving…');
+    readFile($('eP')).then(function(file){ return run('hrNteExplanation', { nteId: id, file: file }); })
+      .then(function(){ closeModal(); loadHr(); }).catch(function(e){ $('eMsg').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; busy(b, false, 'Save to 201 file'); });
+  };
+}
+function pinForm(){
+  openModal('<h2>Staff PIN</h2><div id="pMsg"></div><div class="field"><label for="pI">Employee ID</label><input id="pI" inputmode="numeric" placeholder="e.g. 015"></div><div id="pWho" class="sub"></div>' +
+    '<div class="sub">Making a new PIN replaces her old one. PINs are saved in the Portal PIN column of the Masterlist. Give it to her privately.</div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="pGo">Make new PIN</button><button class="btn ghost" id="pAll">Make PINs for everyone without one</button><button class="btn ghost" id="pX">Close</button></div>');
+  lookupInto('pI', 'pWho'); $('pX').onclick = closeModal;
+  $('pAll').onclick = function(){
+    if (!confirm('Make a PIN for every Active staff member who has none yet? Existing PINs stay the same.')) return;
+    var b = this; busy(b, true, 'Making PINs…');
+    run('hrMakeAllPins').then(function(list){
+      $('pMsg').innerHTML = '<div class="msg good">' + (list.length ? list.length + ' PINs made. They are in the Portal PIN column of the Masterlist.' : 'Everyone already has a PIN.') + '</div>' +
+        (list.length ? '<div class="scroll" style="max-height:40vh"><table><thead><tr><th>Branch</th><th>ID</th><th>Name</th><th>PIN</th></tr></thead><tbody>' +
+        list.map(function(r){ return '<tr><td>' + esc(r.branch) + '</td><td>' + esc(r.id) + '</td><td>' + esc(r.name) + '</td><td><b>' + esc(r.pin) + '</b></td></tr>'; }).join('') + '</tbody></table></div>' : '');
+      busy(b, false, 'Make PINs for everyone without one');
+    }).catch(function(e){ $('pMsg').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; busy(b, false, 'Make PINs for everyone without one'); });
+  };
+  $('pGo').onclick = function(){
+    var b = this; busy(b, true, 'Making…');
+    run('hrSetPin', $('pI').value).then(function(r){
+      $('pMsg').innerHTML = '<div class="msg good"><b>' + esc(r.name) + '</b> (ID ' + esc(r.id) + ')<div class="big" style="letter-spacing:.15em">' + esc(r.pin) + '</div>Saved in the Masterlist (Portal PIN column).</div>';
+      busy(b, false, 'Make new PIN');
+    }).catch(function(e){ $('pMsg').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; busy(b, false, 'Make new PIN'); });
+  };
+}
+
+/* ---------------- main office home ---------------- */
+function officePage(){
+  theme('#0F335E', '#E6ECF4');
+  $('app').innerHTML = header({ dark: true, title: 'One Beaumont Group', sub: 'Main Office', right: '<div class="who">' + esc(EMAIL) + '</div>' }) +
+    '<div class="wrap"><main><h1 style="font-size:clamp(28px,4vw,38px)">Main office home</h1><div class="grid" id="oGrid"><div class="card"><div class="skel"></div></div></div></main></div>';
+  var base = BASE;
+  var tile = function(t, s, u){ return u ? '<a class="card" href="' + esc(u) + '" target="_top" style="text-decoration:none;color:inherit"><h2>' + t + '</h2><div class="sub">' + s + '</div></a>' : ''; };
+  var tiles = tile('HR Portal', 'Forms, memos, NTEs, PINs and HR records', IS_HR ? base + '?view=hr' : '') +
+    (STAFF_URL ? tile('Staff Portal', 'What branch staff see: forms and My records', STAFF_URL) : '<div class="card"><h2>Staff Portal</h2><div class="sub">Add the staff link in PORTAL.STAFF_PORTAL_URL to show it here.</div></div>') +
+    tile('Masterlist', 'All staff records', (S.hr && S.hr.links.records.masterlist) || '');
+  $('oGrid').innerHTML = tiles;
+}
+
+/* ---------------- start ---------------- */
+(function start(){
+  if (VIEW === 'hr') return hrPage();
+  if (VIEW === 'office') return officePage();
+  if (VIEW === 'denied') {
+    $('app').innerHTML = header({ title: 'One Beaumont Group', sub: 'Access' }) + '<div class="wrap"><main><div class="card"><h1 style="font-size:28px">You don\'t have access to this page</h1><p class="sub">Sign in with an HR account' + (EMAIL ? ' (you are signed in as ' + esc(EMAIL) + ')' : '') + '. Branch staff use the Staff Portal link.</p></div></main></div>';
+    return;
+  }
+  var t = null; try { t = sessionStorage.getItem('obgTok'); } catch (e) {}
+  if (location.hash === '#office') { officeHub(); }
+  else if (t) { S.token = t; records(); }
+  else staffHome();
+  run('staffConfig').then(function(c){
+    var fresh = JSON.stringify(c.forms || {});
+    if (fresh !== JSON.stringify(FORMS)) { FORMS = c.forms || {}; try { localStorage.setItem('obgForms', fresh); } catch (e) {} if (!S.token && location.hash !== '#office') staffHome(); }
+  }).catch(function(){});
+})();
+window.addEventListener('hashchange', function(){ if (location.hash === '#office') officeHub(); else if (!S.token) staffHome(); });
+
+/* ---------------- main office home (all systems in one app) ---------------- */
+function officeHub(){
+  theme('#0F335E', '#E6ECF4');
+  var ic = {
+    pay: '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 10v4M18 10v4"></path></svg>',
+    hr: '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.9 2.6 2.7 3 5.2"></path></svg>',
+    inv: '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.5v10L12 21.5 3.5 17V7z"></path><path d="M3.5 7L12 11.5 20.5 7M12 11.5v10M7.8 4.8l8.4 4.5"></path></svg>',
+    dis: '<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"></rect><path d="M6 10h6M6 14h3M13 15c1-2 2-2 3 0s2 2 3 0"></path></svg>'
+  };
+  var tile = function(title, text, icon, url){
+    var inner = '<span style="color:var(--p)">' + icon + '</span><h2 style="margin-top:10px">' + title + '</h2><div class="sub" style="font-size:15px">' + text + '</div>' +
+      (url ? '<span style="margin-top:auto;font-weight:600;color:var(--p)">Open →</span>' : '<span class="pill wait" style="margin-top:auto;align-self:flex-start">Coming soon</span>');
+    return url ? '<a class="card" href="' + esc(url) + '" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;min-height:200px">' + inner + '</a>'
+               : '<div class="card" style="display:flex;flex-direction:column;gap:6px;min-height:200px;opacity:.85">' + inner + '</div>';
+  };
+  $('app').innerHTML = header({ dark: true, title: 'One Beaumont Group', sub: 'Main office', right: '<a href="#" class="btn ghost" id="toStaff">Staff portal</a>' }) +
+    '<div class="wrap"><main><div><h1 style="font-size:clamp(30px,5vw,44px)">Main office</h1><div class="sub" style="font-size:16px;margin-top:6px">Choose where you want to work.</div></div>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">' +
+      tile('Payroll', 'Salaries and pay periods', ic.pay, '') +
+      tile('HR Portal', 'Employee records and requests', ic.hr, HR_URL) +
+      tile('Inventory &amp; Purchasing', 'Stock and supplier orders', ic.inv, '') +
+      tile('Disbursement', 'Check vouchers and payments', ic.dis, '') +
+    '</div><div class="card sub" style="font-size:14px">HR Portal opens in Google. Sign in with the HR account first. Payroll, Inventory &amp; Purchasing and Disbursement will be added here as each one is ready.</div></main></div>';
+  $('toStaff').onclick = function(e){ e.preventDefault(); history.replaceState(null, '', location.pathname); staffHome(); };
+}
+</script>
+</body>
+</html>
