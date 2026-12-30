@@ -76,6 +76,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 var VIEW = "staff";
 var EMAIL = "";
 var IS_HR = false;
+var FORMS_LOADED = false;
 var FORMS = {}; try { FORMS = JSON.parse(localStorage.getItem("obgForms") || "{}"); } catch (e) {}
 var API = "https://script.google.com/macros/s/AKfycbynzxEwEy5BXErTV3M3hwuLWtw3rvohKKz8vGaVuKLDsBoRSX-mNNwiU0MHWGdg7ytSFQ/exec";
 var HR_URL = "https://script.google.com/macros/s/AKfycbynzxEwEy5BXErTV3M3hwuLWtw3rvohKKz8vGaVuKLDsBoRSX-mNNwiU0MHWGdg7ytSFQ/exec";
@@ -119,7 +120,7 @@ function staffHome(msg){
   var form = function(url, title, text, icon){
     return url ? '<a class="card" href="' + esc(url) + '" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:10px">' + icon +
       '<h2>' + title + '</h2><div class="sub" style="font-size:15px">' + text + '</div><span style="margin-top:auto;font-weight:600;color:var(--p)">Open form →</span></a>'
-      : '<div class="card"><h2>' + title + '</h2><div class="sub">Link not set up yet. Please ask HR.</div></div>';
+      : '<div class="card"><h2>' + title + '</h2><div class="sub">' + (FORMS_LOADED ? 'Link not set up yet. Please ask HR.' : 'Loading the link…') + '</div></div>';
   };
   var person = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
   var cal = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
@@ -587,9 +588,12 @@ function officePage(){
   else if (t) { S.token = t; records(); }
   else staffHome();
   run('staffConfig').then(function(c){
+    FORMS_LOADED = true;
     var fresh = JSON.stringify(c.forms || {});
-    if (fresh !== JSON.stringify(FORMS)) { FORMS = c.forms || {}; try { localStorage.setItem('obgForms', fresh); } catch (e) {} if (!S.token && location.hash !== '#office') staffHome(); }
-  }).catch(function(){});
+    var changed = fresh !== JSON.stringify(FORMS);
+    FORMS = c.forms || {}; try { localStorage.setItem('obgForms', fresh); } catch (e) {}
+    if (!S.token && location.hash !== '#office' && (changed || !$('eid') || !$('eid').value)) staffHome();
+  }).catch(function(e){ FORMS_LOADED = true; console.log('config: ' + errText(e)); if (!S.token && location.hash !== '#office' && !Object.keys(FORMS).length) staffHome(); });
 })();
 window.addEventListener('hashchange', function(){ if (location.hash === '#office') officeHub(); else if (!S.token) staffHome(); });
 
