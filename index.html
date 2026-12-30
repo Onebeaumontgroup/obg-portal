@@ -179,6 +179,18 @@ function drawRecords(){
       ' Only you and HR can see this.</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-file="' + esc(n.fileId) + '" data-nte="' + esc(n.id) + '">Read notice</button>' +
       (n.opened ? '<span class="pill ok">Received ' + esc(n.opened) + '</span>' : '<button class="btn red" data-recv="' + esc(n.id) + '">I have received this</button>') + '</div></section>';
   }).join('');
+  var hcBanner = '';
+  if (d.healthCard && d.healthCard !== 'Not on file') {
+    var hx = new Date(d.healthCard), today = new Date(); today.setHours(0, 0, 0, 0);
+    if (!isNaN(hx)) {
+      var days = Math.round((hx - today) / 86400000);
+      if (days <= 30) hcBanner = '<section class="card" role="status" style="background:' + (days <= 0 ? '#F9E3E1' : '#FBEFD9') + ';border-color:' + (days <= 0 ? '#EFC4BD' : '#F0D9A8') + ';display:flex;flex-direction:column;gap:6px">' +
+        '<h2 style="font-size:18px;color:' + (days <= 0 ? '#8C1D18' : '#7A4B00') + '">' + (days < 0 ? 'Your health card has expired' : days === 0 ? 'Your health card expires today' : 'Your health card expires in ' + days + ' day' + (days > 1 ? 's' : '')) + '</h2>' +
+        '<div style="font-size:15px;color:' + (days <= 0 ? '#5A1712' : '#4D3000') + '">' + (days < 0 ? 'It expired on ' : 'Valid until ') + '<b>' + esc(d.healthCard) + '</b>. Please renew it and send a photo of your new card to HR at the main office.</div></section>';
+    }
+  } else if (d.healthCard === 'Not on file') {
+    hcBanner = '<section class="card" role="status" style="background:#FBEFD9;border-color:#F0D9A8"><h2 style="font-size:18px;color:#7A4B00">No health card on file</h2><div style="font-size:15px;color:#4D3000">Please send a photo of your health card to HR at the main office.</div></section>';
+  }
   var leaveCard = function(lbl, left, total){ return '<div class="card"><div class="label">' + lbl + ' ' + L.year + '</div><div class="big">' + left + ' <span class="sub" style="font-size:17px;font-weight:500">of ' + total + ' days left</span></div><div class="meter" aria-hidden="true"><div style="width:' + Math.round(100 * left / total) + '%"></div></div></div>'; };
   var memos = d.memos.map(function(m){
     return '<div><div><div style="font-weight:500">' + esc(m.title) + '</div><div class="sub">' + esc(m.date) + (m.needsAck ? (m.ackOn ? ' · Acknowledged' : ' · Not yet acknowledged') : '') + '</div></div>' +
@@ -193,7 +205,7 @@ function drawRecords(){
     '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><div id="myPhoto" style="display:none"></div><div><div class="sub" style="font-size:14px">ID ' + esc(d.id) + ' · ' + esc(d.position) + ' · ' + esc(d.branch) + '</div><h1 style="font-size:clamp(28px,4vw,38px)">Hi, ' + esc(d.first) + '</h1></div></div>' +
     '<div style="display:flex;gap:10px;flex-wrap:wrap">' + (FORMS.leave ? '<a class="btn" href="' + esc(FORMS.leave) + '" target="_blank" rel="noopener">File a leave request</a>' : '') +
     '<button class="btn ghost" id="upd">Update my details</button></div></div>' +
-    ntes +
+    ntes + hcBanner +
     '<div class="grid">' + (L.ready ? leaveCard('Paid leave', L.paidLeft, L.paidTotal) + leaveCard('Unpaid leave', L.unpaidLeft, L.unpaidTotal) : '<div class="card sub">Leave balance is not connected yet.</div>') +
     (d.healthCard ? '<div class="card"><div class="label">Health card</div><div class="disp" style="font-size:24px">' + (d.healthCard === 'Not on file' ? 'Not on file' : 'Valid until ' + esc(d.healthCard)) + '</div><div class="sub">We\'ll email you 30 days before it expires.</div></div>' : '') + '</div>' +
     '<div class="row"><section class="card" aria-labelledby="ps"><h2 id="ps">Payslips</h2><div class="list" id="payslips"><div><div style="width:100%"><div class="skel"></div><div class="skel" style="width:60%"></div></div></div></div></section>' +
