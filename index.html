@@ -191,7 +191,8 @@ function drawRecords(){
   $('app').innerHTML = header({ title: d.brandName, sub: d.corp + ' · Staff Portal', logoId: 'blogo', alt: d.brandName, right: '<button class="btn ghost" id="out">Sign out</button>' }) +
     '<div class="wrap"><main>' +
     '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between"><div style="display:flex;gap:16px;align-items:center"><div id="myPhoto" style="display:none"></div><div><div class="sub" style="font-size:14px">ID ' + esc(d.id) + ' · ' + esc(d.position) + ' · ' + esc(d.branch) + '</div><h1 style="font-size:clamp(28px,4vw,38px)">Hi, ' + esc(d.first) + '</h1></div></div>' +
-    (FORMS.leave ? '<a class="btn" href="' + esc(FORMS.leave) + '" target="_blank" rel="noopener">File a leave request</a>' : '') + '</div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">' + (FORMS.leave ? '<a class="btn" href="' + esc(FORMS.leave) + '" target="_blank" rel="noopener">File a leave request</a>' : '') +
+    '<button class="btn ghost" id="upd">Update my details</button></div></div>' +
     ntes +
     '<div class="grid">' + (L.ready ? leaveCard('Paid leave', L.paidLeft, L.paidTotal) + leaveCard('Unpaid leave', L.unpaidLeft, L.unpaidTotal) : '<div class="card sub">Leave balance is not connected yet.</div>') +
     (d.healthCard ? '<div class="card"><div class="label">Health card</div><div class="disp" style="font-size:24px">' + (d.healthCard === 'Not on file' ? 'Not on file' : 'Valid until ' + esc(d.healthCard)) + '</div><div class="sub">We\'ll email you 30 days before it expires.</div></div>' : '') + '</div>' +
@@ -200,7 +201,7 @@ function drawRecords(){
     '<section class="card" aria-labelledby="rq"><h2 id="rq">My requests</h2>' + (reqs ? '<div class="scroll"><table><thead><tr><th>Filed</th><th>Type</th><th>Dates</th><th>Days</th><th>Status</th></tr></thead><tbody>' + reqs + '</tbody></table></div>' : '<div class="sub">No requests yet.</div>') + '</section>' +
     '</main></div>';
   var lg = $('blogo'); if (lg && d.logo) { lg.src = d.logo; lg.parentNode.classList.remove('hidden'); }
-  $('out').onclick = signOut; drawPhoto();
+  $('out').onclick = signOut; drawPhoto(); $('upd').onclick = detailsForm;
   $('app').onclick = recordsClick;
 }
 function drawPayslips(list){
@@ -575,6 +576,58 @@ function officePage(){
   $('oGrid').innerHTML = tiles;
 }
 
+/* ---------------- staff update their own contact details and government IDs ---------------- */
+var DETAILS = [
+  ['mobile', 'Mobile number', 'tel', 'numeric', '09XX XXX XXXX'],
+  ['email', 'Email address', 'email', 'email', 'name@gmail.com'],
+  ['address', 'Current address', 'textarea', 'text', 'House no., street, barangay, city'],
+  ['sss', 'SSS number', 'text', 'numeric', '10 digits'],
+  ['philhealth', 'PhilHealth number', 'text', 'numeric', '12 digits'],
+  ['pagibig', 'Pag-IBIG number', 'text', 'numeric', '12 digits'],
+  ['tin', 'TIN', 'text', 'numeric', '9 or 12 digits']
+];
+function detailsForm(){
+  var d = S.data;
+  $('app').innerHTML = header({ title: d.brandName, sub: d.corp + ' · Staff Portal', logoId: 'blogo', alt: d.brandName, right: '<button class="btn ghost" id="back">← My records</button>' }) +
+    '<div class="wrap"><main><div><h1 style="font-size:clamp(28px,4vw,36px)">Update my details</h1><div class="sub" style="font-size:15px;margin-top:6px">Change only what is new. A box you leave as it is stays the same.</div></div>' +
+    '<section class="card" style="max-width:640px;display:flex;flex-direction:column;gap:16px"><div id="dMsg"></div><div id="dBody"><div class="skel"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:50%"></div></div></section>' +
+    '<div class="sub" style="max-width:640px">Changing your <b>name, birthday, branch or position</b>? Please tell HR at your branch.</div></main></div>';
+  var lg = $('blogo'); if (lg && d.logo) { lg.src = d.logo; lg.parentNode.classList.remove('hidden'); }
+  $('back').onclick = function(){ drawRecords(); window.scrollTo(0, 0); };
+  run('staffDetails', S.token).then(function(cur){
+    S.details = cur;
+    $('dBody').innerHTML = '<div style="display:flex;flex-direction:column;gap:16px">' +
+      '<div class="label" style="margin-top:4px">Contact</div>' + DETAILS.slice(0, 3).map(field).join('') +
+      '<div class="label" style="margin-top:8px">Government IDs</div>' + DETAILS.slice(3).map(field).join('') +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="dGo">Save my details</button><button class="btn ghost" id="dX">Cancel</button></div></div>';
+    $('dX').onclick = function(){ drawRecords(); window.scrollTo(0, 0); };
+    $('dGo').onclick = saveDetails;
+    function field(f){
+      var v = esc(cur[f[0]] || ''), id = 'd_' + f[0];
+      var input = f[2] === 'textarea'
+        ? '<textarea id="' + id + '" rows="3" placeholder="' + esc(f[4]) + '" style="padding:12px 14px;font:inherit">' + v + '</textarea>'
+        : '<input id="' + id + '" type="' + f[2] + '" inputmode="' + f[3] + '" autocomplete="off" placeholder="' + esc(f[4]) + '" value="' + v + '">';
+      return '<div class="field"><label for="' + id + '">' + f[1] + '</label>' + input + (cur[f[0]] ? '' : '<div class="sub" style="color:var(--red)">Not on file yet</div>') + '</div>';
+    }
+  }).catch(function(e){ if (/SESSION_ENDED/.test(String((e && e.message) || e))) return signOutWith('Your session ended. Please sign in again.'); $('dBody').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>'; });
+}
+function saveDetails(){
+  var b = $('dGo'), p = {};
+  DETAILS.forEach(function(f){ var el = $('d_' + f[0]); var v = el.value.trim(); if (v && v !== (S.details[f[0]] || '')) p[f[0]] = v; });
+  if (!Object.keys(p).length) { $('dMsg').innerHTML = '<div class="msg">You haven\'t changed anything yet.</div>'; return; }
+  busy(b, true, 'Saving…'); $('dMsg').innerHTML = '';
+  run('staffUpdateDetails', S.token, p).then(function(r){
+    busy(b, false, 'Save my details');
+    if (!r.ok) { $('dMsg').innerHTML = '<div class="msg">' + esc(r.msg) + '</div>'; window.scrollTo(0, 0); return; }
+    $('dMsg').innerHTML = '<div class="msg good"><b>Saved.</b> ' + (r.changed ? 'Updated: ' + esc(r.what) + '. HR has been told.' : esc(r.msg)) + (r.note ? '<br>' + esc(r.note) : '') + '</div>';
+    window.scrollTo(0, 0);
+    Object.keys(p).forEach(function(k){ S.details[k] = p[k]; });
+  }).catch(function(e){
+    busy(b, false, 'Save my details');
+    if (/SESSION_ENDED/.test(String((e && e.message) || e))) return signOutWith('Your session ended. Please sign in again.');
+    $('dMsg').innerHTML = '<div class="msg">' + esc(errText(e)) + '</div>';
+  });
+}
 /* ---------------- main office home (all systems in one app) ---------------- */
 // Paste each system's link here when it is ready. Empty = "Coming soon".
 var APPS = {
